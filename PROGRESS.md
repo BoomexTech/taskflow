@@ -4,25 +4,26 @@
 - **Repository:** `https://github.com/BoomexTech/taskflow` (Public, default branch `main`)
 - **Local Folder:** `C:\Users\USER\Projects\taskflow`
 - **Hosting Plan:** Netlify (updated from Vercel)
-- **Database & Auth:** Supabase (PostgreSQL, Auth, Row Level Security)
-- **Framework:** Next.js `16.5.3` (App Router, Turbopack), React, TypeScript, Tailwind CSS
+- **Database & Auth:** Supabase (`eu-west-1`, PostgreSQL, Auth, Row Level Security)
+- **Framework:** Next.js `16.5.3` (App Router, Turbopack), React `19.3.1`, TypeScript `^5`, Tailwind CSS `4.3.3`
+- **Backend Packages:** `@supabase/ssr` (`^0.12.7`), `@supabase/supabase-js` (`^2.121.0`), `zod` (`^4.6.7`)
 - **Starter Options:** `src/` directory, ESLint, default `@/*` import alias, React Compiler off, Cache Components off, `AGENTS.md` included
 - **Environment:** Windows 11, Node.js `v24.14.0`, npm `11.9.0`, Git `2.55.0.windows.5`, VS Code
 - **Accounts Ready:** GitHub, Supabase, Netlify
 
 ## Current Status
-- **Active Phase:** Phase 4 — Project Structure & Progress Tracking
-- **Last Verified Step:** Phase 3 complete — starter app pushed to GitHub (`cdd4cd8`)
-- **Next Action:** Inspect starter `src/app/` contents and plan clean project folder structure before starting Supabase setup
+- **Active Phase:** Backend Milestone B — Authentication & Profiles
+- **Last Verified Step:** Backend Milestone A complete — `supabase/migrations/20261228162000_initial_schema.sql` synced with live Supabase (`26/26` metadata checks passed, `handle_task_completion` fixed with `ELSIF`)
+- **Next Action:** Begin Backend Milestone B (Authentication & Profiles — Auth settings check, Zod v4 validation schemas, signup/login/logout Server Actions, and profile helper/update flow)
 
 ## Phase Checklist
 - [x] **Phase 0 — Preflight & Windows Setup** (Windows 11 confirmed; accounts checked; clean slate)
 - [x] **Phase 1 — Verify Installed Tools** (Node.js `v24.14.0`, npm `11.9.0`, Git `2.55.0.windows.5`, VS Code)
 - [x] **Phase 2 — Git & GitHub Setup** (global Git identity verified; `BoomexTech/taskflow` created)
-- [x] **Phase 3 — Create Next.js App & First Push** (generated, ran locally, pushed `main` to GitHub, verified files)
-- [ ] **Phase 4 — Project Structure & Documentation** (in progress: creating `PROGRESS.md`)
-- [ ] **Supabase Setup** (create project, configure `.env.local`, install SSR packages, test connection)
-- [ ] **Backend Milestone A — Database Schema, Migrations & RLS**
+- [x] **Phase 3 — Create Next.js App & First Push** (generated, ran locally, pushed `main` to GitHub: `cdd4cd8`)
+- [x] **Phase 4 — Project Structure & Documentation** (`PROGRESS.md` created and pushed: `3668b4a`; `src/lib/` + `supabase/migrations/` layout established)
+- [x] **Supabase Setup** (`eu-west-1` project with hardened Data Access, `.env.local` ignored by Git, SSR clients + `src/proxy.ts` session refresh built, type-checked, built, runtime checked, and pushed: `5b271c1`)
+- [x] **Backend Milestone A — Database Schema, Migrations & RLS** (`profiles`, `lists`, `tasks`, composite FK, 7 indexes, 5 enabled triggers with `ELSIF` fix, least-privilege grants, 10 owner-only RLS policies — `26/26` live checks passed)
 - [ ] **Backend Milestone B — Authentication & Profiles**
 - [ ] **Backend Milestone C — Lists CRUD & Ownership**
 - [ ] **Backend Milestone D — Tasks CRUD, Validation & Ownership**
@@ -35,11 +36,15 @@
 - [ ] **Deployment & Live Verification on Netlify + Supabase**
 
 ## Decisions & Notes
-- **Hosting:** Switched from Vercel to **Netlify** (new Netlify sites default to Node.js 24, matching local `v24.14.0`; verify middleware/rewrite ordering during deployment).
+- **Hosting:** Switched from Vercel to **Netlify** (new Netlify sites default to Node.js 24, matching local `v24.14.0`; verify proxy/rewrite ordering during deployment).
 - **Caching:** Cache Components disabled so private per-user task data stays predictable and simpler to protect.
+- **Next.js 16 Convention:** Request-level Supabase cookie refresh uses `src/proxy.ts` (`export async function proxy`) calling `updateSession` in `src/lib/supabase/proxy.ts`.
+- **Supabase Hardening:** Data API on, automatic API grants off, automatic RLS on. Every table grant and RLS policy is written explicitly in `supabase/migrations/` and tracked in Git.
+- **SQL Editor Naming:** `01 - Initial Schema (profiles, lists, tasks)`, `02 - Verify - Schema, Grants & RLS`, `02b - Patch - Fix handle_task_completion (ELSIF)`.
+- **Validation Library:** `zod` is v4 (`^4.6.7`) — use Zod v4 syntax in all schemas.
 - **Dev URL:** Use `http://localhost:3000` locally (visiting `192.168.0.3:3000` triggers a harmless `allowedDevOrigins` warning).
 - **npm notice:** Optional update `11.9.0` → `11.21.3` ignored for now.
-- **Public Repo Safety:** Never commit `.env.local`, keys, passwords, or tokens. `.gitignore` already ignores `.env*` (add `!.env.example` when creating `.env.example`).
+- **Public Repo Safety:** Never commit `.env.local`, keys, passwords, project ref URLs, or tokens. `.gitignore` already ignores `.env*` (add `!.env.example` when creating `.env.example`).
 - **Privacy Note:** Commit emails are visible on public GitHub repos; optional switch to GitHub `noreply` email later if desired.
 
 ## Known Issues / Blockers
