@@ -4,17 +4,17 @@
 - **Repository:** `https://github.com/BoomexTech/taskflow` (Public, default branch `main`)
 - **Local Folder:** `C:\Users\USER\Projects\taskflow`
 - **Hosting Plan:** Netlify (updated from Vercel)
-- **Database & Auth:** Supabase (`eu-west-1`, PostgreSQL, Auth, Row Level Security)
+- **Database & Auth:** Supabase (`eu-west-1`, PostgreSQL, Auth, Row Level Security; Email + Google OAuth)
 - **Framework:** Next.js `16.5.3` (App Router, Turbopack), React `19.3.1`, TypeScript `^5`, Tailwind CSS `4.3.3`
 - **Backend Packages:** `@supabase/ssr` (`^0.12.7`), `@supabase/supabase-js` (`^2.121.0`), `zod` (`^4.6.7`)
 - **Starter Options:** `src/` directory, ESLint, default `@/*` import alias, React Compiler off, Cache Components off, `AGENTS.md` included
 - **Environment:** Windows 11, Node.js `v24.14.0`, npm `11.9.0`, Git `2.55.0.windows.5`, VS Code
-- **Accounts Ready:** GitHub, Supabase, Netlify
+- **Accounts Ready:** GitHub, Supabase, Netlify, Google Cloud (`TaskFlow` OAuth client)
 
 ## Current Status
-- **Active Phase:** Backend Milestone B — Authentication & Profiles
-- **Last Verified Step:** Backend Milestone A complete — `supabase/migrations/20261228162000_initial_schema.sql` synced with live Supabase (`26/26` metadata checks passed, `handle_task_completion` fixed with `ELSIF`)
-- **Next Action:** Begin Backend Milestone B (Authentication & Profiles — Auth settings check, Zod v4 validation schemas, signup/login/logout Server Actions, and profile helper/update flow)
+- **Active Phase:** Backend Milestone C — Lists CRUD & Ownership
+- **Last Verified Step:** Backend Milestone B code complete — Zod v4 schemas, open-redirect guard, `/auth/callback` route, session guards, and Server Actions (Email auth, Google OAuth, password reset, sign-out, profile update) passed `tsc --noEmit`, `npm run lint`, and `npm run build`
+- **Next Action:** Begin Backend Milestone C (Lists CRUD & Ownership — Zod v4 validation and Server Actions)
 
 ## Phase Checklist
 - [x] **Phase 0 — Preflight & Windows Setup** (Windows 11 confirmed; accounts checked; clean slate)
@@ -23,8 +23,8 @@
 - [x] **Phase 3 — Create Next.js App & First Push** (generated, ran locally, pushed `main` to GitHub: `cdd4cd8`)
 - [x] **Phase 4 — Project Structure & Documentation** (`PROGRESS.md` created and pushed: `3668b4a`; `src/lib/` + `supabase/migrations/` layout established)
 - [x] **Supabase Setup** (`eu-west-1` project with hardened Data Access, `.env.local` ignored by Git, SSR clients + `src/proxy.ts` session refresh built, type-checked, built, runtime checked, and pushed: `5b271c1`)
-- [x] **Backend Milestone A — Database Schema, Migrations & RLS** (`profiles`, `lists`, `tasks`, composite FK, 7 indexes, 5 enabled triggers with `ELSIF` fix, least-privilege grants, 10 owner-only RLS policies — `26/26` live checks passed)
-- [ ] **Backend Milestone B — Authentication & Profiles**
+- [x] **Backend Milestone A — Database Schema, Migrations & RLS** (`profiles`, `lists`, `tasks`, composite FK, 7 indexes, 5 enabled triggers with `ELSIF` fix, least-privilege grants, 10 owner-only RLS policies — `26/26` live checks passed, pushed: `c42cccd`)
+- [x] **Backend Milestone B — Authentication & Profiles** (Email + Google OAuth enabled; `src/lib/validation/auth.ts`, `src/lib/auth/{redirects,types,session,actions}.ts`, `src/app/auth/callback/route.ts` verified with `tsc`, `lint`, and `build`; live end-to-end login/OAuth test pending UI pages / Milestone G)
 - [ ] **Backend Milestone C — Lists CRUD & Ownership**
 - [ ] **Backend Milestone D — Tasks CRUD, Validation & Ownership**
 - [ ] **Backend Milestone E — Dashboard Stats, Search, Filters, Sorting & Pagination**
@@ -40,11 +40,12 @@
 - **Caching:** Cache Components disabled so private per-user task data stays predictable and simpler to protect.
 - **Next.js 16 Convention:** Request-level Supabase cookie refresh uses `src/proxy.ts` (`export async function proxy`) calling `updateSession` in `src/lib/supabase/proxy.ts`.
 - **Supabase Hardening:** Data API on, automatic API grants off, automatic RLS on. Every table grant and RLS policy is written explicitly in `supabase/migrations/` and tracked in Git.
+- **Auth Setup:** Email signup with **Confirm email** ON, anonymous sign-ins OFF, manual linking OFF; Google OAuth enabled with `TaskFlow Local + Supabase` Web client (`http://localhost:3000` JS origin, Supabase `/auth/v1/callback` redirect URI). Keep test emails in Google Cloud **Audience → Test users** while in Testing mode, and verify Supabase **URL Configuration** uses `http://localhost:3000` + `http://localhost:3000/auth/callback` locally (update to Netlify URL + `NEXT_PUBLIC_SITE_URL` on deploy).
 - **SQL Editor Naming:** `01 - Initial Schema (profiles, lists, tasks)`, `02 - Verify - Schema, Grants & RLS`, `02b - Patch - Fix handle_task_completion (ELSIF)`.
 - **Validation Library:** `zod` is v4 (`^4.6.7`) — use Zod v4 syntax in all schemas.
 - **Dev URL:** Use `http://localhost:3000` locally (visiting `192.168.0.3:3000` triggers a harmless `allowedDevOrigins` warning).
 - **npm notice:** Optional update `11.9.0` → `11.21.3` ignored for now.
-- **Public Repo Safety:** Never commit `.env.local`, keys, passwords, project ref URLs, or tokens. `.gitignore` already ignores `.env*` (add `!.env.example` when creating `.env.example`).
+- **Public Repo Safety:** Never commit `.env.local`, keys, passwords, project ref URLs, Google Client ID/Secret, or tokens. `.gitignore` already ignores `.env*` (add `!.env.example` when creating `.env.example`).
 - **Privacy Note:** Commit emails are visible on public GitHub repos; optional switch to GitHub `noreply` email later if desired.
 
 ## Known Issues / Blockers
