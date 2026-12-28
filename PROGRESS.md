@@ -12,9 +12,9 @@
 - **Accounts Ready:** GitHub, Supabase, Netlify, Google Cloud (`TaskFlow` OAuth client)
 
 ## Current Status
-- **Active Phase:** Backend Milestone C — Lists CRUD & Ownership
-- **Last Verified Step:** Backend Milestone B code complete — Zod v4 schemas, open-redirect guard, `/auth/callback` route, session guards, and Server Actions (Email auth, Google OAuth, password reset, sign-out, profile update) passed `tsc --noEmit`, `npm run lint`, and `npm run build`
-- **Next Action:** Begin Backend Milestone C (Lists CRUD & Ownership — Zod v4 validation and Server Actions)
+- **Active Phase:** Backend Milestone D — Tasks CRUD, Validation & Ownership
+- **Last Verified Step:** Backend Milestone C code complete — Zod v4 list schemas, types, owner-scoped read helpers, and `createList`, `updateList`, `deleteList` Server Actions passed `tsc --noEmit`, `npm run lint`, and `npm run build`
+- **Next Action:** Begin Backend Milestone D (Tasks CRUD, Validation & Ownership — Zod v4 schemas, types, queries, and Server Actions)
 
 ## Phase Checklist
 - [x] **Phase 0 — Preflight & Windows Setup** (Windows 11 confirmed; accounts checked; clean slate)
@@ -24,8 +24,8 @@
 - [x] **Phase 4 — Project Structure & Documentation** (`PROGRESS.md` created and pushed: `3668b4a`; `src/lib/` + `supabase/migrations/` layout established)
 - [x] **Supabase Setup** (`eu-west-1` project with hardened Data Access, `.env.local` ignored by Git, SSR clients + `src/proxy.ts` session refresh built, type-checked, built, runtime checked, and pushed: `5b271c1`)
 - [x] **Backend Milestone A — Database Schema, Migrations & RLS** (`profiles`, `lists`, `tasks`, composite FK, 7 indexes, 5 enabled triggers with `ELSIF` fix, least-privilege grants, 10 owner-only RLS policies — `26/26` live checks passed, pushed: `c42cccd`)
-- [x] **Backend Milestone B — Authentication & Profiles** (Email + Google OAuth enabled; `src/lib/validation/auth.ts`, `src/lib/auth/{redirects,types,session,actions}.ts`, `src/app/auth/callback/route.ts` verified with `tsc`, `lint`, and `build`; live end-to-end login/OAuth test pending UI pages / Milestone G)
-- [ ] **Backend Milestone C — Lists CRUD & Ownership**
+- [x] **Backend Milestone B — Authentication & Profiles** (Email + Google OAuth enabled; `src/lib/validation/auth.ts`, `src/lib/auth/{redirects,types,session,actions}.ts`, `src/app/auth/callback/route.ts` verified with `tsc`, `lint`, and `build`, pushed: `8c8ce93`; live end-to-end login/OAuth test pending UI pages / Milestone G)
+- [x] **Backend Milestone C — Lists CRUD & Ownership** (`src/lib/validation/lists.ts`, `src/lib/lists/{types,queries,actions}.ts` with Zod v4 validation, duplicate-name handling, and explicit owner scoping verified with `tsc`, `lint`, and `build`; live DB CRUD test pending UI / Milestone G)
 - [ ] **Backend Milestone D — Tasks CRUD, Validation & Ownership**
 - [ ] **Backend Milestone E — Dashboard Stats, Search, Filters, Sorting & Pagination**
 - [ ] **Backend Milestone F — Productivity Analytics**
