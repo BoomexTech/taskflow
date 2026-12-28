@@ -12,9 +12,9 @@
 - **Accounts Ready:** GitHub, Supabase, Netlify, Google Cloud (`TaskFlow` OAuth client)
 
 ## Current Status
-- **Active Phase:** Backend Milestone F — Productivity Analytics
-- **Last Verified Step:** Backend Milestone D pushed (`fe1a4e2`); Backend Milestone E code complete — Zod v4 query validation, dashboard stats, sanitized search, filtering, sorting, and pagination passed `tsc --noEmit`, `npm run lint`, and `npm run build`
-- **Next Action:** Begin Backend Milestone F (Productivity Analytics — types and server-side aggregation queries)
+- **Active Phase:** Backend Milestone G — Backend Quality Gate & Two-Account RLS Test
+- **Last Verified Step:** Backend Milestone F code complete — Zod v4 range validation, summary types, and owner-scoped productivity analytics queries passed `tsc --noEmit`, `npm run lint`, and `npm run build`
+- **Next Action:** Begin Backend Milestone G (full backend security/quality audit and live two-account RLS verification in Supabase)
 
 ## Phase Checklist
 - [x] **Phase 0 — Preflight & Windows Setup** (Windows 11 confirmed; accounts checked; clean slate)
@@ -27,8 +27,8 @@
 - [x] **Backend Milestone B — Authentication & Profiles** (Email + Google OAuth enabled; `src/lib/validation/auth.ts`, `src/lib/auth/{redirects,types,session,actions}.ts`, `src/app/auth/callback/route.ts` verified with `tsc`, `lint`, and `build`, pushed: `8c8ce93`; live end-to-end login/OAuth test pending UI pages / Milestone G)
 - [x] **Backend Milestone C — Lists CRUD & Ownership** (`src/lib/validation/lists.ts`, `src/lib/lists/{types,queries,actions}.ts` with Zod v4 validation, duplicate-name handling, and explicit owner scoping verified with `tsc`, `lint`, and `build`, pushed: `da36d35`; live DB CRUD test pending UI / Milestone G)
 - [x] **Backend Milestone D — Tasks CRUD, Validation & Ownership** (`src/lib/validation/tasks.ts`, `src/lib/tasks/{types,queries,actions}.ts` with Zod v4 validation, trigger-managed `completed_at`, FK `23503` handling, and explicit owner scoping verified with `tsc`, `lint`, and `build`, pushed: `fe1a4e2`; live DB CRUD test pending UI / Milestone G)
-- [x] **Backend Milestone E — Dashboard Stats, Search, Filters, Sorting & Pagination** (`src/lib/validation/task-queries.ts`, `src/lib/dashboard/{types,queries}.ts` with exact head-only counts, sanitized PostgREST search, filters, sorting, and pagination verified with `tsc`, `lint`, and `build`; live DB query test pending UI / Milestone G)
-- [ ] **Backend Milestone F — Productivity Analytics**
+- [x] **Backend Milestone E — Dashboard Stats, Search, Filters, Sorting & Pagination** (`src/lib/validation/task-queries.ts`, `src/lib/dashboard/{types,queries}.ts` with exact head-only counts, sanitized PostgREST search, filters, sorting, and pagination verified with `tsc`, `lint`, and `build`, pushed: `2a750c3`; live DB query test pending UI / Milestone G)
+- [x] **Backend Milestone F — Productivity Analytics** (`src/lib/validation/analytics.ts`, `src/lib/analytics/{types,queries}.ts` with UTC daily trends, status/priority/list breakdowns, completion rate, average completion hours, streaks, and 5,000-row cap verified with `tsc`, `lint`, and `build`; live DB query test pending UI / Milestone G)
 - [ ] **Backend Milestone G — Backend Quality Gate & Two-Account RLS Test**
 - [ ] **Design Review — Upload & Inspect Partner's 7-Page Figma PDF** (do not start full frontend before this)
 - [ ] **Frontend Implementation** (design tokens, shell, auth, dashboard, lists, tasks, analytics, settings, themes)
