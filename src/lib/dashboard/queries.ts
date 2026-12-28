@@ -124,12 +124,15 @@ export async function getDashboardStats(): Promise<DashboardStats | null> {
   ] = results;
 
   const total = totalRes.count ?? 0;
+  const todo = todoRes.count ?? 0;
+  const inProgress = inProgressRes.count ?? 0;
   const completed = completedRes.count ?? 0;
 
   return {
     total,
-    todo: todoRes.count ?? 0,
-    inProgress: inProgressRes.count ?? 0,
+    todo,
+    inProgress,
+    open: todo + inProgress,
     completed,
     overdue: overdueRes.count ?? 0,
     dueToday: dueTodayRes.count ?? 0,

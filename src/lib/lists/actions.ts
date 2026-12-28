@@ -12,6 +12,9 @@ import {
   updateListSchema,
 } from "@/lib/validation/lists";
 
+const LIST_SELECT_COLUMNS =
+  "id, user_id, name, description, color, icon, created_at, updated_at" as const;
+
 function readFormString(formData: FormData, key: string): string {
   const value = formData.get(key);
   return typeof value === "string" ? value : "";
@@ -36,12 +39,16 @@ export async function createList(
   const rawColor = readFormString(formData, "color").trim();
   const rawInput: {
     name: string;
+    description?: string;
     color?: string;
     icon?: string;
   } = {
     name: readFormString(formData, "name"),
   };
 
+  if (formData.has("description")) {
+    rawInput.description = readFormString(formData, "description");
+  }
   if (rawColor !== "") {
     rawInput.color = rawColor;
   }
@@ -64,10 +71,11 @@ export async function createList(
     .insert({
       user_id: user.id,
       name: parsed.data.name,
+      description: parsed.data.description ?? null,
       color: parsed.data.color,
       icon: parsed.data.icon ?? null,
     })
-    .select("id, user_id, name, color, icon, created_at, updated_at")
+    .select(LIST_SELECT_COLUMNS)
     .single();
 
   if (isUniqueViolation(error)) {
@@ -111,6 +119,7 @@ export async function updateList(
   const rawInput: {
     id: string;
     name?: string;
+    description?: string;
     color?: string;
     icon?: string;
   } = {
@@ -119,6 +128,9 @@ export async function updateList(
 
   if (formData.has("name")) {
     rawInput.name = readFormString(formData, "name");
+  }
+  if (formData.has("description")) {
+    rawInput.description = readFormString(formData, "description");
   }
   if (formData.has("color")) {
     rawInput.color = readFormString(formData, "color");
@@ -138,12 +150,16 @@ export async function updateList(
 
   const updates: {
     name?: string;
+    description?: string | null;
     color?: string;
     icon?: string | null;
   } = {};
 
   if (parsed.data.name !== undefined) {
     updates.name = parsed.data.name;
+  }
+  if (parsed.data.description !== undefined) {
+    updates.description = parsed.data.description;
   }
   if (parsed.data.color !== undefined) {
     updates.color = parsed.data.color;
@@ -165,7 +181,7 @@ export async function updateList(
     .update(updates)
     .eq("id", parsed.data.id)
     .eq("user_id", user.id)
-    .select("id, user_id, name, color, icon, created_at, updated_at")
+    .select(LIST_SELECT_COLUMNS)
     .maybeSingle();
 
   if (isUniqueViolation(error)) {

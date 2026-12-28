@@ -30,6 +30,34 @@ export interface StatusBreakdown {
   completed: number;
 }
 
+export interface AnalyticsComparison {
+  previousCreatedInRange: number;
+  previousCompletedInRange: number;
+  createdDelta: number;
+  completedDelta: number;
+  createdDeltaPct: number | null;
+  completedDeltaPct: number | null;
+}
+
+export type ProductivityPattern =
+  | "weekday"
+  | "weekend"
+  | "balanced"
+  | "insufficient_data";
+
+export interface ProductivityInsight {
+  pattern: ProductivityPattern;
+  sampleSize: number;
+  weekdayCompleted: number;
+  weekendCompleted: number;
+  weekdaySharePct: number;
+  weekendSharePct: number;
+  peakDayOfWeek: string | null;
+  peakDayCount: number;
+  summary: string;
+  suggestion: string;
+}
+
 export interface AnalyticsSummary {
   range: AnalyticsRange;
   days: number;
@@ -40,6 +68,8 @@ export interface AnalyticsSummary {
   completionRate: number;
   createdInRange: number;
   completedInRange: number;
+  comparison: AnalyticsComparison;
+  insight: ProductivityInsight;
   avgCompletionHours: number | null;
   currentStreakDays: number;
   longestStreakDays: number;

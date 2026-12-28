@@ -10,6 +10,7 @@ import type {
   DailyTrendPoint,
   ListBreakdownItem,
   PriorityBreakdownItem,
+  ProductivityInsight,
 } from "@/lib/analytics/types";
 
 const DAY_MS = 86_400_000;
@@ -18,6 +19,15 @@ const BATCH_SIZE = 1000;
 const MAX_ANALYTICS_TASKS = 5000;
 const UNASSIGNED_COLOR = "#64748b";
 const PRIORITY_ORDER: readonly TaskPriority[] = ["high", "medium", "low"];
+const DAY_NAMES = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+] as const;
 
 interface AnalyticsTaskRow {
   list_id: unknown;
@@ -51,6 +61,96 @@ function toTimestampMs(value: unknown): number | null {
   }
   const ms = Date.parse(value);
   return Number.isFinite(ms) ? ms : null;
+}
+
+function computeDeltaPct(current: number, previous: number): number | null {
+  if (previous === 0) {
+    return null;
+  }
+  return Math.round(((current - previous) / previous) * 100);
+}
+
+function buildProductivityInsight(
+  weekdayCompleted: number,
+  weekendCompleted: number,
+  dayOfWeekCounts: number[]
+): ProductivityInsight {
+  const sampleSize = weekdayCompleted + weekendCompleted;
+  if (sampleSize === 0) {
+    return {
+      pattern: "insufficient_data",
+      sampleSize: 0,
+      weekdayCompleted: 0,
+      weekendCompleted: 0,
+      weekdaySharePct: 0,
+      weekendSharePct: 0,
+      peakDayOfWeek: null,
+      peakDayCount: 0,
+      summary: "No completed tasks in this range yet.",
+      suggestion:
+        "Complete a few tasks to unlock weekday vs weekend productivity insights.",
+    };
+  }
+
+  const weekdaySharePct = Math.round((weekdayCompleted / sampleSize) * 100);
+  const weekendSharePct = 100 - weekdaySharePct;
+
+  let peakDayIndex = 0;
+  let peakDayCount = 0;
+  for (let i = 0; i < DAY_NAMES.length; i += 1) {
+    const count = dayOfWeekCounts[i] ?? 0;
+    if (count > peakDayCount) {
+      peakDayCount = count;
+      peakDayIndex = i;
+    }
+  }
+  const peakDayOfWeek = DAY_NAMES[peakDayIndex] ?? null;
+
+  if (weekdayCompleted > weekendCompleted) {
+    return {
+      pattern: "weekday",
+      sampleSize,
+      weekdayCompleted,
+      weekendCompleted,
+      weekdaySharePct,
+      weekendSharePct,
+      peakDayOfWeek,
+      peakDayCount,
+      summary: `You complete most tasks on weekdays (${weekdaySharePct}% of completed tasks).`,
+      suggestion:
+        "Try planning your top priorities the night before to keep your momentum.",
+    };
+  }
+
+  if (weekendCompleted > weekdayCompleted) {
+    return {
+      pattern: "weekend",
+      sampleSize,
+      weekdayCompleted,
+      weekendCompleted,
+      weekdaySharePct,
+      weekendSharePct,
+      peakDayOfWeek,
+      peakDayCount,
+      summary: `You complete most tasks on weekends (${weekendSharePct}% of completed tasks).`,
+      suggestion:
+        "Keep lighter weekday check-ins so your weekend sessions stay focused.",
+    };
+  }
+
+  return {
+    pattern: "balanced",
+    sampleSize,
+    weekdayCompleted,
+    weekendCompleted,
+    weekdaySharePct,
+    weekendSharePct,
+    peakDayOfWeek,
+    peakDayCount,
+    summary: "Your completions are evenly split between weekdays and weekends.",
+    suggestion:
+      "Batch smaller tasks into short focus blocks to build a steady daily streak.",
+  };
 }
 
 function computeStreaks(
@@ -103,7 +203,8 @@ function toPercent(completed: number, total: number): number {
 }
 
 /**
- * Computes owner-scoped productivity analytics across the requested UTC day range.
+ * Computes owner-scoped productivity analytics across the requested UTC day range,
+ * including previous-period deltas and weekday/weekend completion insights.
  * Caps task scanning at 5,000 rows and sets `truncated: true` if exceeded.
  * Returns null if unauthenticated or if a Supabase query fails.
  */
@@ -178,6 +279,8 @@ export async function getAnalyticsSummary(
   }
 
   const todayStartMs = getUtcDayStartMs();
+  const currentWindowStartMs = todayStartMs - (days - 1) * DAY_MS;
+  const previousWindowStartMs = currentWindowStartMs - days * DAY_MS;
   const trendMap = new Map<string, DailyTrendPoint>();
   const dailyTrend: DailyTrendPoint[] = [];
 
@@ -221,6 +324,11 @@ export async function getAnalyticsSummary(
   let overdueTasks = 0;
   let createdInRange = 0;
   let completedInRange = 0;
+  let previousCreatedInRange = 0;
+  let previousCompletedInRange = 0;
+  let weekdayCompleted = 0;
+  let weekendCompleted = 0;
+  const dayOfWeekCounts = Array.from({ length: 7 }, () => 0);
   let completionHoursSum = 0;
   let completionHoursCount = 0;
   const completedDayKeys = new Set<string>();
@@ -272,6 +380,11 @@ export async function getAnalyticsSummary(
       if (createdPoint) {
         createdPoint.created += 1;
         createdInRange += 1;
+      } else if (
+        createdMs >= previousWindowStartMs &&
+        createdMs < currentWindowStartMs
+      ) {
+        previousCreatedInRange += 1;
       }
     }
 
@@ -285,10 +398,23 @@ export async function getAnalyticsSummary(
         completedPoint.completed += 1;
         completedInRange += 1;
 
+        const dow = new Date(completedMs).getUTCDay();
+        dayOfWeekCounts[dow] = (dayOfWeekCounts[dow] ?? 0) + 1;
+        if (dow === 0 || dow === 6) {
+          weekendCompleted += 1;
+        } else {
+          weekdayCompleted += 1;
+        }
+
         if (createdMs !== null && completedMs >= createdMs) {
           completionHoursSum += (completedMs - createdMs) / HOUR_MS;
           completionHoursCount += 1;
         }
+      } else if (
+        completedMs >= previousWindowStartMs &&
+        completedMs < currentWindowStartMs
+      ) {
+        previousCompletedInRange += 1;
       }
     }
   }
@@ -331,6 +457,22 @@ export async function getAnalyticsSummary(
     completionRate: toPercent(completed, totalTasks),
     createdInRange,
     completedInRange,
+    comparison: {
+      previousCreatedInRange,
+      previousCompletedInRange,
+      createdDelta: createdInRange - previousCreatedInRange,
+      completedDelta: completedInRange - previousCompletedInRange,
+      createdDeltaPct: computeDeltaPct(createdInRange, previousCreatedInRange),
+      completedDeltaPct: computeDeltaPct(
+        completedInRange,
+        previousCompletedInRange
+      ),
+    },
+    insight: buildProductivityInsight(
+      weekdayCompleted,
+      weekendCompleted,
+      dayOfWeekCounts
+    ),
     avgCompletionHours:
       completionHoursCount === 0
         ? null

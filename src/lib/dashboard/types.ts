@@ -5,6 +5,7 @@ export interface DashboardStats {
   total: number;
   todo: number;
   inProgress: number;
+  open: number;
   completed: number;
   overdue: number;
   dueToday: number;
