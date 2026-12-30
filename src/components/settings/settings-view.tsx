@@ -16,6 +16,7 @@ import { signOut, updatePassword, updateProfile } from "@/lib/auth/actions";
 import type { ProfileRecord, ThemePreference } from "@/lib/auth/types";
 import { useTheme } from "@/components/theme/theme-provider";
 import { PasswordField } from "@/components/auth/auth-ui";
+import { AvatarUploader } from "@/components/settings/avatar-uploader";
 
 interface SettingsViewProps {
   userEmail: string;
@@ -35,7 +36,6 @@ const THEME_OPTIONS: readonly {
 export function SettingsView({ userEmail, profile }: SettingsViewProps) {
   const { setTheme } = useTheme();
   const [fullName, setFullName] = useState(profile?.full_name ?? "");
-  const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url ?? "");
   const [themePref, setThemePref] = useState<ThemePreference>(
     profile?.theme_preference ?? "system"
   );
@@ -116,6 +116,16 @@ export function SettingsView({ userEmail, profile }: SettingsViewProps) {
             </div>
           ) : null}
 
+          <div className="space-y-1.5">
+            <span className="block text-sm font-medium text-foreground">
+              Profile photo
+            </span>
+            <AvatarUploader
+              currentUrl={profile?.avatar_url ?? null}
+              displayName={fullName || userEmail}
+            />
+          </div>
+
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
               <label
@@ -138,31 +148,6 @@ export function SettingsView({ userEmail, profile }: SettingsViewProps) {
               {profileErrors?.fullName?.[0] ? (
                 <p className="text-xs text-danger">
                   {profileErrors.fullName[0]}
-                </p>
-              ) : null}
-            </div>
-
-            <div className="space-y-1.5">
-              <label
-                htmlFor="settings-avatar"
-                className="block text-sm font-medium text-foreground"
-              >
-                Avatar URL
-              </label>
-              <input
-                id="settings-avatar"
-                name="avatarUrl"
-                type="url"
-                maxLength={500}
-                placeholder="https://..."
-                value={avatarUrl}
-                onChange={(event) => setAvatarUrl(event.target.value)}
-                aria-invalid={Boolean(profileErrors?.avatarUrl?.[0])}
-                className="w-full rounded-xl border border-border-strong bg-surface px-3.5 py-2.5 text-sm text-foreground placeholder:text-foreground-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
-              />
-              {profileErrors?.avatarUrl?.[0] ? (
-                <p className="text-xs text-danger">
-                  {profileErrors.avatarUrl[0]}
                 </p>
               ) : null}
             </div>
