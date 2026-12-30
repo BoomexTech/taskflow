@@ -243,3 +243,79 @@ html[data-theme="dark"] {
   main > div > div:first-child { padding: 1.1rem; border-radius: 1.35rem; }
   main section[aria-label="Task summary"] > button { min-height: 132px; padding: 0.95rem; }
 }
+
+
+/* TaskFlow — warm botanical + oatmilk redesign */
+:root {
+  --background: #f7f3e9;
+  --surface: #fffdf7;
+  --surface-muted: #f1ecdf;
+  --surface-hover: #f8efe2;
+  --border: #e8dfcf;
+  --border-strong: #d8cbb8;
+  --foreground: #4f5143;
+  --foreground-secondary: #746f60;
+  --foreground-muted: #968d7b;
+  --primary: #718563;
+  --primary-hover: #5d7351;
+  --primary-soft: #e7eddf;
+  --primary-soft-foreground: #586d4d;
+  --primary-foreground: #fffdf8;
+}
+.dark, html[data-theme="dark"] {
+  --background: #252720;
+  --surface: #303229;
+  --surface-muted: #3b3d32;
+  --surface-hover: #444536;
+  --border: #505244;
+  --border-strong: #656650;
+  --foreground: #f5f0e5;
+  --foreground-secondary: #d3cbb9;
+  --foreground-muted: #aaa18e;
+  --primary: #a6b993;
+  --primary-hover: #b9caa8;
+  --primary-soft: #3b4835;
+  --primary-soft-foreground: #d2dfc4;
+  --primary-foreground: #252720;
+}
+.tf-app { background: var(--background); }
+.tf-sidebar {
+  background: linear-gradient(180deg, #fffdf7 0%, #f2ecdf 100%);
+  border-color: #e6dccb;
+}
+.tf-sidebar nav a[aria-current="page"] {
+  background: #e4eadb;
+  color: #526748;
+  border-radius: 14px;
+}
+.tf-dashboard { color: var(--foreground); }
+.tf-welcome {
+  border: 1px solid #e4d5c1;
+  background: linear-gradient(118deg, #f1e2cf 0%, #f7eddf 48%, #e5ebdc 100%);
+  box-shadow: 0 16px 42px rgb(94 79 57 / 9%);
+}
+.tf-stat { border: 1px solid rgb(221 209 190 / 75%); box-shadow: 0 8px 24px rgb(91 78 57 / 6%); }
+.tf-stat-sage { background: linear-gradient(145deg,#fdfcf4,#e8eddf); }
+.tf-stat-peach { background: linear-gradient(145deg,#fffaf1,#f5e4d4); }
+.tf-stat-rose { background: linear-gradient(145deg,#fff8f4,#f3e3df); }
+.tf-stat-butter { background: linear-gradient(145deg,#fffdf1,#f3edcf); }
+.tf-dashboard section[aria-label="Filter and search tasks"],
+.tf-dashboard section[aria-label="Tasks"] {
+  border-color: #e8dfcf;
+  background: #fffdf7;
+  box-shadow: 0 10px 30px rgb(91 78 57 / 5%);
+}
+.tf-dashboard section[aria-label="Tasks"] li.group {
+  border-color: #e8dfcf;
+  background: linear-gradient(120deg,#fffdf7,#f8f3e9);
+}
+.dark .tf-welcome { border-color:#505244; background:linear-gradient(118deg,#3b3b30,#34372d 52%,#303b2e); }
+.dark .tf-sidebar { background:linear-gradient(180deg,#303229,#292b24); border-color:#505244; }
+.dark .tf-sidebar nav a[aria-current="page"] { background:#3b4835; color:#d2dfc4; }
+.dark .tf-stat-sage,.dark .tf-stat-peach,.dark .tf-stat-rose,.dark .tf-stat-butter { background:linear-gradient(145deg,#383a30,#303229); border-color:#505244; }
+.dark .tf-dashboard section[aria-label="Filter and search tasks"],
+.dark .tf-dashboard section[aria-label="Tasks"],
+.dark .tf-dashboard section[aria-label="Tasks"] li.group { background:#303229; border-color:#505244; }
+@media (prefers-reduced-motion:no-preference) {
+  .tf-stat,.tf-dashboard button { transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease; }
+}
