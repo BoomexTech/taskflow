@@ -175,3 +175,34 @@ html[data-theme="dark"] {
     transition: none;
   }
 }
+
+
+    background:
+      linear-gradient(115deg, rgb(130 104 151 / 8%), transparent 50%),
+      var(--surface);
+  }
+}
+
+@media (max-width: 640px) {
+  main section[aria-label="Task summary"] > button {
+    min-height: 124px;
+    padding: 0.9rem;
+  }
+
+  main section[aria-label="Filter and search tasks"] {
+    padding: 0.9rem;
+  }
+
+  main section[aria-label="Tasks"] li.group {
+    border-radius: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main section[aria-label="Task summary"] > button,
+  main section[aria-label="Tasks"] li.group,
+  main button.bg-primary {
+    transition: none;
+    transform: none;
+  }
+}
