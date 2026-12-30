@@ -4,57 +4,51 @@
 
 :root {
   color-scheme: light;
-  --background: #f6f8fc;
-  --surface: #ffffff;
-  --surface-muted: #f1f4fa;
-  --surface-hover: #f8faff;
-  --border: #e5eaf3;
-  --border-strong: #d4dce9;
-
-  --foreground: #111827;
-  --foreground-secondary: #475569;
-  --foreground-muted: #64748b;
-
-  --primary: #3454e8;
-  --primary-hover: #2946cc;
-  --primary-soft: #edf1fe;
-  --primary-soft-foreground: #2f4de0;
+  --background: #fff8f0;
+  --surface: #fffdf9;
+  --surface-muted: #f7efe7;
+  --surface-hover: #fdf3ed;
+  --border: #eee2d8;
+  --border-strong: #dfcfc2;
+  --foreground: #514b48;
+  --foreground-secondary: #786e68;
+  --foreground-muted: #9b8e86;
+  --primary: #78947b;
+  --primary-hover: #637e66;
+  --primary-soft: #e6efe3;
+  --primary-soft-foreground: #58745b;
   --primary-foreground: #ffffff;
-
-  --success: #16a34a;
-  --success-soft: #ecfdf3;
-  --warning: #d97706;
-  --warning-soft: #fffbeb;
-  --danger: #dc2626;
-  --danger-soft: #fef2f2;
+  --success: #6d9b78;
+  --success-soft: #edf5ed;
+  --warning: #c58b45;
+  --warning-soft: #fbf1dc;
+  --danger: #c87575;
+  --danger-soft: #faeaea;
 }
 
 .dark,
 html[data-theme="dark"] {
   color-scheme: dark;
-  --background: #0b0f19;
-  --surface: #121826;
-  --surface-muted: #1b2436;
-  --surface-hover: #172033;
-  --border: #232f46;
-  --border-strong: #324260;
-
-  --foreground: #f1f5f9;
-  --foreground-secondary: #cbd5e1;
-  --foreground-muted: #94a3b8;
-
-  --primary: #5b7cfa;
-  --primary-hover: #4b6cf5;
-  --primary-soft: #1b264f;
-  --primary-soft-foreground: #a5b8ff;
-  --primary-foreground: #ffffff;
-
-  --success: #4ade80;
-  --success-soft: #0f291c;
-  --warning: #fbbf24;
-  --warning-soft: #2e2009;
-  --danger: #f87171;
-  --danger-soft: #311518;
+  --background: #211f25;
+  --surface: #2b2830;
+  --surface-muted: #35313a;
+  --surface-hover: #3a3540;
+  --border: #49414d;
+  --border-strong: #5a505e;
+  --foreground: #f8f0eb;
+  --foreground-secondary: #d2c4c0;
+  --foreground-muted: #a99ba1;
+  --primary: #a1b99b;
+  --primary-hover: #b3c9ad;
+  --primary-soft: #38463a;
+  --primary-soft-foreground: #c6d9bf;
+  --primary-foreground: #25252a;
+  --success: #8fc69a;
+  --success-soft: #293d30;
+  --warning: #e4b66d;
+  --warning-soft: #453621;
+  --danger: #e69a9a;
+  --danger-soft: #482d33;
 }
 
 @theme inline {
@@ -64,24 +58,20 @@ html[data-theme="dark"] {
   --color-surface-hover: var(--surface-hover);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
-
   --color-foreground: var(--foreground);
   --color-foreground-secondary: var(--foreground-secondary);
   --color-foreground-muted: var(--foreground-muted);
-
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-soft: var(--primary-soft);
   --color-primary-soft-foreground: var(--primary-soft-foreground);
   --color-primary-foreground: var(--primary-foreground);
-
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
-
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
@@ -102,69 +92,6 @@ html[data-theme="dark"] {
   body {
     background-color: var(--background);
     color: var(--foreground);
-
-    /* ========================================
-   TASKFLOW — COSY DESIGN REFRESH
-======================================== */
-
-:root {
-  color-scheme: light;
-
-  --background: #fff8f0;
-  --surface: #fffdf9;
-  --surface-muted: #f7efe7;
-  --surface-hover: #fdf3ed;
-
-  --border: #eee2d8;
-  --border-strong: #dfcfc2;
-
-  --foreground: #514b48;
-  --foreground-secondary: #786e68;
-  --foreground-muted: #9b8e86;
-
-  --primary: #78947b;
-  --primary-hover: #637e66;
-  --primary-soft: #e6efe3;
-  --primary-soft-foreground: #58745b;
-  --primary-foreground: #ffffff;
-
-  --success: #6d9b78;
-  --success-soft: #edf5ed;
-  --warning: #c58b45;
-  --warning-soft: #fbf1dc;
-  --danger: #c87575;
-  --danger-soft: #faeaea;
-}
-
-.dark,
-html[data-theme="dark"] {
-  color-scheme: dark;
-
-  --background: #211f25;
-  --surface: #2b2830;
-  --surface-muted: #35313a;
-  --surface-hover: #3a3540;
-
-  --border: #49414d;
-  --border-strong: #5a505e;
-
-  --foreground: #f8f0eb;
-  --foreground-secondary: #d2c4c0;
-  --foreground-muted: #a99ba1;
-
-  --primary: #a1b99b;
-  --primary-hover: #b3c9ad;
-  --primary-soft: #38463a;
-  --primary-soft-foreground: #c6d9bf;
-  --primary-foreground: #25252a;
-
-  --success: #8fc69a;
-  --success-soft: #293d30;
-  --warning: #e4b66d;
-  --warning-soft: #453621;
-  --danger: #e69a9a;
-  --danger-soft: #482d33;
-}
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
