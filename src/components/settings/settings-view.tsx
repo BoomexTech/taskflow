@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import {
   AlertCircle,
+  Bell,
   CheckCircle2,
   Loader2,
   LogOut,
@@ -17,6 +18,7 @@ import type { ProfileRecord, ThemePreference } from "@/lib/auth/types";
 import { useTheme } from "@/components/theme/theme-provider";
 import { PasswordField } from "@/components/auth/auth-ui";
 import { AvatarUploader } from "@/components/settings/avatar-uploader";
+import { ReminderToggle } from "@/components/pwa/reminder-toggle";
 
 interface SettingsViewProps {
   userEmail: string;
@@ -201,6 +203,25 @@ export function SettingsView({ userEmail, profile }: SettingsViewProps) {
             </button>
           </div>
         </form>
+      </section>
+
+      {/* Notifications */}
+      <section className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <div className="mb-4 flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-muted text-foreground-secondary">
+            <Bell className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div>
+            <h2 className="text-base font-semibold tracking-tight text-foreground">
+              Notifications
+            </h2>
+            <p className="text-xs text-foreground-muted">
+              Manage browser alerts for due and overdue tasks.
+            </p>
+          </div>
+        </div>
+
+        <ReminderToggle />
       </section>
 
       {/* Password */}

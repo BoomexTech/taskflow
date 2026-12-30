@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
@@ -27,6 +27,7 @@ import {
 } from "@/lib/tasks/format";
 import type { TaskRecord } from "@/lib/tasks/types";
 import type { TaskQueryParams } from "@/lib/validation/task-queries";
+import { checkAndNotifyDueTasks } from "@/lib/pwa/reminders";
 import { TaskModal } from "@/components/tasks/task-modal";
 import { TaskRow } from "@/components/tasks/task-row";
 
@@ -71,6 +72,18 @@ export function DashboardView({
     appliedFilters.listId !== "all" && appliedFilters.listId !== "unassigned"
       ? appliedFilters.listId
       : undefined;
+
+  useEffect(() => {
+    if (!result.items.length) return;
+    void checkAndNotifyDueTasks(
+      result.items.map((task) => ({
+        id: task.id,
+        title: task.title,
+        dueDate: task.due_date ?? null,
+        completed: task.status === "completed",
+      }))
+    );
+  }, [result.items]);
 
   const navigate = (patch: Partial<TaskQueryParams>) => {
     const href = buildDashboardHref(appliedFilters, patch);
