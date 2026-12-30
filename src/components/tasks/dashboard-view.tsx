@@ -403,6 +403,7 @@ export function DashboardView({ stats, result, lists, todayKey, greetingName }: 
           </div>
         ) : null}
       </section>
+      </div>
 
       <TaskModal
         isOpen={modalOpen}
