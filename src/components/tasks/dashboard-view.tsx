@@ -132,9 +132,12 @@ export function DashboardView({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+      <div className="relative isolate overflow-hidden rounded-[1.75rem] border border-[#e8d9cb] bg-[linear-gradient(120deg,#f4e7dc_0%,#fff9f1_52%,#eaf0e5_100%)] p-5 shadow-[0_12px_32px_rgba(105,83,66,0.08)] sm:p-7 dark:border-[#514653] dark:bg-[linear-gradient(120deg,#39313b_0%,#302c35_52%,#2c342d_100%)]">
+        <div className="pointer-events-none absolute -right-8 -top-12 -z-10 h-44 w-44 rounded-full bg-white/45 blur-2xl dark:bg-white/5" />
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-2">
+          <p className="inline-flex items-center gap-2 rounded-full border border-[#d8c7b8] bg-white/65 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#71836d] dark:border-[#5b6658] dark:bg-black/10 dark:text-[#c6d9bf]">Your calm corner · make today count</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-[#4e594b] sm:text-3xl dark:text-[#f4e9e4]">
             Hello, {greetingName}
           </h1>
           <p className="text-sm text-foreground-muted">
@@ -152,6 +155,7 @@ export function DashboardView({
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>New task</span>
         </button>
+        </div>
       </div>
 
       {/* Stats Grid */}
@@ -163,7 +167,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => navigate({ status: "all", due: "all", page: 1 })}
-            className="rounded-2xl border border-border bg-surface p-4 text-left transition-colors hover:border-border-strong sm:p-5"
+            className="group relative min-h-[132px] overflow-hidden rounded-[1.35rem] border border-[#eaded3] bg-[linear-gradient(145deg,#fffefa_0%,#fbf5ee_100%)] p-4 text-left shadow-[0_7px_20px_rgba(105,83,66,0.07)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_12px_26px_rgba(105,83,66,0.11)] sm:p-5 dark:border-[#4b424d] dark:bg-[linear-gradient(145deg,#302c35_0%,#29262e_100%)]"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-foreground-muted sm:text-sm">
@@ -189,7 +193,7 @@ export function DashboardView({
                 page: 1,
               })
             }
-            className={`rounded-2xl border p-4 text-left transition-colors sm:p-5 ${
+            className={`group relative min-h-[132px] overflow-hidden rounded-[1.35rem] border p-4 text-left shadow-[0_7px_20px_rgba(105,83,66,0.07)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_12px_26px_rgba(105,83,66,0.11)] sm:p-5 dark:border-[#4b424d] dark:bg-[linear-gradient(145deg,#302c35_0%,#29262e_100%)] ${
               appliedFilters.due === "today"
                 ? "border-warning/40 bg-warning-soft/40"
                 : "border-border bg-surface hover:border-border-strong"
@@ -219,7 +223,7 @@ export function DashboardView({
                 page: 1,
               })
             }
-            className={`rounded-2xl border p-4 text-left transition-colors sm:p-5 ${
+            className={`group relative min-h-[132px] overflow-hidden rounded-[1.35rem] border p-4 text-left shadow-[0_7px_20px_rgba(105,83,66,0.07)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_12px_26px_rgba(105,83,66,0.11)] sm:p-5 dark:border-[#4b424d] dark:bg-[linear-gradient(145deg,#302c35_0%,#29262e_100%)] ${
               appliedFilters.due === "overdue"
                 ? "border-danger/40 bg-danger-soft/40"
                 : "border-border bg-surface hover:border-border-strong"
@@ -251,7 +255,7 @@ export function DashboardView({
                 page: 1,
               })
             }
-            className={`rounded-2xl border p-4 text-left transition-colors sm:p-5 ${
+            className={`group relative min-h-[132px] overflow-hidden rounded-[1.35rem] border p-4 text-left shadow-[0_7px_20px_rgba(105,83,66,0.07)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_12px_26px_rgba(105,83,66,0.11)] sm:p-5 dark:border-[#4b424d] dark:bg-[linear-gradient(145deg,#302c35_0%,#29262e_100%)] ${
               appliedFilters.status === "completed"
                 ? "border-success/40 bg-success-soft/40"
                 : "border-border bg-surface hover:border-border-strong"
