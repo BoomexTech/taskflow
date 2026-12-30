@@ -52,13 +52,20 @@ export function AvatarUploader({ currentUrl, displayName }: AvatarUploaderProps)
         body: formData,
       });
 
-      const data = await res.json();
+      const rawText = await res.text();
+      let data: { error?: string; avatarUrl?: string } = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        data = {};
+      }
+
       if (!res.ok) {
-        setError(data.error || "Upload failed.");
+        setError(data.error || `Upload failed (${res.status}).`);
         return;
       }
 
-      setPreviewUrl(data.avatarUrl);
+      setPreviewUrl(data.avatarUrl ?? null);
       router.refresh();
     } catch {
       setError("Network error while uploading image.");
