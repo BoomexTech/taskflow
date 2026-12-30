@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { parseTheme, THEME_COOKIE_NAME } from "@/lib/theme";
 import "./globals.css";
+import { InstallPrompt } from "@/components/pwa/install-prompt";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -38,6 +39,7 @@ export default async function RootLayout({
     >
       <body className="min-h-screen bg-background text-foreground antialiased">
         <ThemeProvider initialTheme={initialTheme}>{children}</ThemeProvider>
+        <InstallPrompt />
       </body>
     </html>
   );
