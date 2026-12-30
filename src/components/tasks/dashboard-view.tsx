@@ -16,6 +16,15 @@ import { checkAndNotifyDueTasks } from "@/lib/pwa/reminders";
 import { TaskModal } from "@/components/tasks/task-modal";
 import { TaskRow } from "@/components/tasks/task-row";
 
+const SORT_OPTIONS: readonly { value: string; label: string; sortBy: TaskQueryParams["sortBy"]; sortDir: TaskQueryParams["sortDir"] }[] = [
+  { value: "created_at:desc", label: "Newest first", sortBy: "created_at", sortDir: "desc" },
+  { value: "created_at:asc", label: "Oldest first", sortBy: "created_at", sortDir: "asc" },
+  { value: "due_date:asc", label: "Due soonest", sortBy: "due_date", sortDir: "asc" },
+  { value: "due_date:desc", label: "Due latest", sortBy: "due_date", sortDir: "desc" },
+  { value: "title:asc", label: "Title A–Z", sortBy: "title", sortDir: "asc" },
+  { value: "updated_at:desc", label: "Recently updated", sortBy: "updated_at", sortDir: "desc" },
+];
+
 interface DashboardViewProps {
   stats: DashboardStats | null;
   result: PaginatedTasksResult;
