@@ -177,12 +177,6 @@ html[data-theme="dark"] {
 }
 
 
-    background:
-      linear-gradient(115deg, rgb(130 104 151 / 8%), transparent 50%),
-      var(--surface);
-  }
-}
-
 @media (max-width: 640px) {
   main section[aria-label="Task summary"] > button {
     min-height: 124px;
