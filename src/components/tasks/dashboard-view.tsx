@@ -15,6 +15,10 @@ import {
   RotateCcw,
   Search,
   X,
+  Sparkles,
+  Flame,
+  CalendarDays,
+  ArrowUpRight,
 } from "lucide-react";
 import type {
   DashboardStats,
@@ -294,6 +298,95 @@ export function DashboardView({
           <span>Could not load task summary stats right now.</span>
         </div>
       )}
+
+      {/* Daily focus and momentum */}
+      <section className="grid gap-4 xl:grid-cols-[1.35fr_0.85fr]" aria-label="Daily focus">
+        <div className="relative overflow-hidden rounded-[1.7rem] border border-[#d9e2d1] bg-[linear-gradient(135deg,#e7efdf_0%,#f7f2e9_58%,#f6e4d8_100%)] p-5 shadow-[0_14px_34px_rgba(76,91,68,0.09)] sm:p-6 dark:border-[#485448] dark:bg-[linear-gradient(135deg,#29372f_0%,#35313a_58%,#44343a_100%)]">
+          <div className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full bg-white/40 blur-3xl dark:bg-white/5" />
+          <div className="relative flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#cbd8c4] bg-white/65 px-3 py-1.5 text-xs font-semibold text-[#536b50] dark:border-[#566653] dark:bg-black/10 dark:text-[#d2e4c9]">
+              <Sparkles className="h-3.5 w-3.5" /> YOUR DAILY RESET
+            </div>
+            <span className="text-xs font-medium text-[#75816f] dark:text-[#c2c9bb]">{stats?.completed ?? 0} wins so far</span>
+          </div>
+          <h2 className="relative mt-5 max-w-lg text-2xl font-semibold tracking-tight text-[#43513f] sm:text-3xl dark:text-[#f5eee7]">
+            A little progress is still progress.
+          </h2>
+          <p className="relative mt-2 max-w-lg text-sm leading-6 text-[#697563] dark:text-[#d0c9c9]">
+            Pick one thing that matters, give it your attention, and let the momentum build.
+          </p>
+          <div className="relative mt-5 flex flex-wrap items-center gap-3">
+            <button type="button" onClick={openCreateModal} className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#526b4d] px-4 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#40583c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#526b4d]/40">
+              <Plus className="h-4 w-4" /> Add a priority
+            </button>
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#687565] dark:text-[#d0c9c9]">
+              <Flame className="h-4 w-4 text-[#c77d55]" /> Keep your momentum going
+            </span>
+          </div>
+        </div>
+
+        <div className="rounded-[1.7rem] border border-border bg-surface p-5 shadow-[0_10px_28px_rgba(75,62,55,0.05)] sm:p-6">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground-muted">Your day</p>
+              <h2 className="mt-1 text-lg font-semibold text-foreground">Today at a glance</h2>
+            </div>
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-warning-soft text-warning"><CalendarDays className="h-5 w-5" /></span>
+          </div>
+          <div className="mt-5 grid grid-cols-3 gap-2">
+            <div className="rounded-2xl bg-primary-soft/60 p-3">
+              <p className="text-2xl font-semibold text-foreground tabular-nums">{stats?.open ?? 0}</p>
+              <p className="mt-1 text-[11px] font-medium text-foreground-muted">To tackle</p>
+            </div>
+            <div className="rounded-2xl bg-warning-soft/65 p-3">
+              <p className="text-2xl font-semibold text-foreground tabular-nums">{stats?.dueToday ?? 0}</p>
+              <p className="mt-1 text-[11px] font-medium text-foreground-muted">Due today</p>
+            </div>
+            <div className="rounded-2xl bg-success-soft/65 p-3">
+              <p className="text-2xl font-semibold text-foreground tabular-nums">{stats?.completed ?? 0}</p>
+              <p className="mt-1 text-[11px] font-medium text-foreground-muted">Done</p>
+            </div>
+          </div>
+          <div className="mt-5">
+            <div className="mb-2 flex items-center justify-between text-xs">
+              <span className="font-medium text-foreground-secondary">Overall completion</span>
+              <span className="font-semibold text-foreground tabular-nums">{Math.round(stats?.completionRate ?? 0)}%</span>
+            </div>
+            <div className="h-2.5 overflow-hidden rounded-full bg-surface-muted">
+              <div className="h-full rounded-full bg-gradient-to-r from-[#8da77e] to-[#d4a17d] transition-all" style={{ width: `${Math.min(100, Math.max(0, stats?.completionRate ?? 0))}%` }} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="rounded-[1.6rem] border border-border bg-surface p-5 shadow-[0_8px_24px_rgba(75,62,55,0.04)] sm:p-6" aria-label="Your next tasks">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground-muted">A gentle nudge</p>
+            <h2 className="mt-1 text-xl font-semibold tracking-tight text-foreground">What’s next?</h2>
+            <p className="mt-1 text-sm text-foreground-muted">A quick look at what you can move forward.</p>
+          </div>
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-muted"><ArrowUpRight className="h-4 w-4" /> Your task list</span>
+        </div>
+        {result.items.length ? (
+          <div className="grid gap-3 md:grid-cols-3">
+            {result.items.filter((task) => task.status !== "completed").slice(0, 3).map((task, index) => (
+              <button key={task.id} type="button" onClick={() => openEditModal(task)} className="group flex min-h-[112px] flex-col justify-between rounded-2xl border border-border bg-surface-muted/45 p-4 text-left transition hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary-soft/35">
+                <div className="flex items-center justify-between gap-2">
+                  <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide ${index === 0 ? "bg-[#f4e2d5] text-[#9a6247] dark:bg-[#543d36] dark:text-[#f0c5a9]" : index === 1 ? "bg-[#e5eddf] text-[#59734f] dark:bg-[#354735] dark:text-[#c8dfbd]" : "bg-[#e8e3f0] text-[#74618e] dark:bg-[#40364d] dark:text-[#d8c9ed]"}`}>{index === 0 ? "Up next" : index === 1 ? "On your list" : "Coming up"}</span>
+                  <ArrowUpRight className="h-4 w-4 text-foreground-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </div>
+                <span className="mt-4 line-clamp-2 text-sm font-semibold text-foreground">{task.title}</span>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-border-strong bg-surface-muted/40 px-4 py-6 text-center">
+            <p className="text-sm font-medium text-foreground">Your slate is clear ✨</p>
+            <p className="mt-1 text-xs text-foreground-muted">Add a task when something new comes to mind.</p>
+          </div>
+        )}
+      </section>
 
       {/* Search & Filters */}
       <section
