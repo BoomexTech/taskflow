@@ -200,3 +200,46 @@ html[data-theme="dark"] {
     transform: none;
   }
 }
+
+/* TaskFlow cosy refresh visual polish */
+@layer base {
+  body {
+    background-image: radial-gradient(ellipse at 8% 4%, rgb(232 210 190 / 30%), transparent 34rem), radial-gradient(ellipse at 96% 18%, rgb(210 226 204 / 26%), transparent 30rem);
+    background-attachment: fixed;
+  }
+  ::selection { color: #405b43; background: #dcebd8; }
+}
+@layer components {
+  main > div > div:first-child {
+    padding: 1.35rem 1.5rem;
+    border: 1px solid rgb(223 207 194 / 75%);
+    border-radius: 1.65rem;
+    background: radial-gradient(circle at 92% 10%, rgb(255 255 255 / 75%), transparent 13rem), linear-gradient(115deg, #f4e8dc 0%, #f8f0e7 48%, #edf2e8 100%);
+    box-shadow: 0 10px 30px rgb(105 83 66 / 7%);
+  }
+  main > div > div:first-child h1 { color: #4e594b; font-size: clamp(1.65rem, 3vw, 2.15rem); font-weight: 750; letter-spacing: -0.055em; }
+  main > div > div:first-child p { color: #82736a; }
+  main section[aria-label="Task summary"] > button {
+    min-height: 142px; padding: 1.2rem; border-color: #eaded3;
+    background: linear-gradient(145deg, #fffefa 0%, #fbf5ee 100%);
+    box-shadow: 0 7px 20px rgb(105 83 66 / 7%);
+  }
+  main section[aria-label="Task summary"] > button:nth-child(2) { background: linear-gradient(145deg, #fffdf7 0%, #fbf1df 100%); }
+  main section[aria-label="Task summary"] > button:nth-child(3) { background: linear-gradient(145deg, #fffafa 0%, #f8e9e7 100%); }
+  main section[aria-label="Task summary"] > button:nth-child(4) { background: linear-gradient(145deg, #fbfff9 0%, #eaf2e6 100%); }
+  main section[aria-label="Filter and search tasks"] { border-color: #eaded3; background: rgb(255 253 249 / 92%); box-shadow: 0 8px 24px rgb(105 83 66 / 6%); }
+  main section[aria-label="Tasks"] li.group { border-color: #eee3d9; background: linear-gradient(135deg, #fffefa 0%, #fcf8f3 100%); box-shadow: 0 5px 16px rgb(105 83 66 / 5%); }
+  main button.bg-primary { background-image: linear-gradient(135deg, #78947b, #91a88a); }
+  aside { background-image: linear-gradient(180deg, #fffdf9 0%, #f8f1e9 100%); }
+}
+.dark main > div > div:first-child { border-color: #514653; background: linear-gradient(115deg, #39313b 0%, #302c35 55%, #2c342d 100%); }
+.dark main > div > div:first-child h1 { color: #f4e9e4; }
+.dark main > div > div:first-child p { color: #c7b8b3; }
+.dark main section[aria-label="Task summary"] > button,
+.dark main section[aria-label="Filter and search tasks"],
+.dark main section[aria-label="Tasks"] li.group { border-color: #4b424d; background: linear-gradient(145deg, #302c35 0%, #29262e 100%); box-shadow: 0 7px 20px rgb(0 0 0 / 12%); }
+.dark aside { background-image: linear-gradient(180deg, #2b2830 0%, #25232a 100%); }
+@media (max-width: 640px) {
+  main > div > div:first-child { padding: 1.1rem; border-radius: 1.35rem; }
+  main section[aria-label="Task summary"] > button { min-height: 132px; padding: 0.95rem; }
+}
