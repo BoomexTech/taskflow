@@ -102,6 +102,69 @@ html[data-theme="dark"] {
   body {
     background-color: var(--background);
     color: var(--foreground);
+
+    /* ========================================
+   TASKFLOW — COSY DESIGN REFRESH
+======================================== */
+
+:root {
+  color-scheme: light;
+
+  --background: #fff8f0;
+  --surface: #fffdf9;
+  --surface-muted: #f7efe7;
+  --surface-hover: #fdf3ed;
+
+  --border: #eee2d8;
+  --border-strong: #dfcfc2;
+
+  --foreground: #514b48;
+  --foreground-secondary: #786e68;
+  --foreground-muted: #9b8e86;
+
+  --primary: #78947b;
+  --primary-hover: #637e66;
+  --primary-soft: #e6efe3;
+  --primary-soft-foreground: #58745b;
+  --primary-foreground: #ffffff;
+
+  --success: #6d9b78;
+  --success-soft: #edf5ed;
+  --warning: #c58b45;
+  --warning-soft: #fbf1dc;
+  --danger: #c87575;
+  --danger-soft: #faeaea;
+}
+
+.dark,
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #211f25;
+  --surface: #2b2830;
+  --surface-muted: #35313a;
+  --surface-hover: #3a3540;
+
+  --border: #49414d;
+  --border-strong: #5a505e;
+
+  --foreground: #f8f0eb;
+  --foreground-secondary: #d2c4c0;
+  --foreground-muted: #a99ba1;
+
+  --primary: #a1b99b;
+  --primary-hover: #b3c9ad;
+  --primary-soft: #38463a;
+  --primary-soft-foreground: #c6d9bf;
+  --primary-foreground: #25252a;
+
+  --success: #8fc69a;
+  --success-soft: #293d30;
+  --warning: #e4b66d;
+  --warning-soft: #453621;
+  --danger: #e69a9a;
+  --danger-soft: #482d33;
+}
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
