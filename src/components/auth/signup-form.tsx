@@ -69,10 +69,6 @@ export function SignupForm() {
         <AuthAlert tone="error" message={state.message} />
       ) : null}
 
-      <GoogleAuthButton label="Sign up with Google" />
-
-      <AuthDivider label="or sign up with email" />
-
       <form action={formAction} noValidate className="space-y-4">
         <div className="space-y-1.5">
           <label
@@ -155,6 +151,10 @@ export function SignupForm() {
           isPending={isPending}
         />
       </form>
+
+      <AuthDivider label="or continue with" />
+
+      <GoogleAuthButton label="Sign up with Google" />
 
       <p className="text-center text-sm text-foreground-muted">
         Already have an account?{" "}

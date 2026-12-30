@@ -41,10 +41,6 @@ export function LoginForm({ nextPath, urlErrorMessage }: LoginFormProps) {
         <AuthAlert tone={bannerTone} message={bannerMessage} />
       ) : null}
 
-      <GoogleAuthButton nextPath={nextPath} />
-
-      <AuthDivider label="or continue with email" />
-
       <form action={formAction} noValidate className="space-y-4">
         {nextPath ? <input type="hidden" name="next" value={nextPath} /> : null}
 
@@ -102,6 +98,10 @@ export function LoginForm({ nextPath, urlErrorMessage }: LoginFormProps) {
           isPending={isPending}
         />
       </form>
+
+      <AuthDivider label="or continue with" />
+
+      <GoogleAuthButton nextPath={nextPath} />
 
       <p className="text-center text-sm text-foreground-muted">
         Don&apos;t have an account?{" "}
