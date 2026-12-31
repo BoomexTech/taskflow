@@ -77,7 +77,30 @@ export default function AuthLayout({
           <ThemeToggle />
         </header>
 
-        <main className="flex flex-1 items-center justify-center px-6 pb-12 pt-4">
+        <section className="space-y-3 px-6 pt-1 pb-2 lg:hidden">
+          <div className="space-y-1">
+            <h1 className="text-xl font-semibold tracking-tight text-foreground">
+              Plan clearly. Do more.
+            </h1>
+            <p className="text-xs leading-5 text-foreground-muted">
+              A calm workspace for daily tasks, structured lists, and honest
+              progress metrics—ready in light or dark mode.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {HIGHLIGHTS.map(({ icon: Icon, title }) => (
+              <span
+                key={title}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-[11px] font-medium text-foreground-muted"
+              >
+                <Icon className="h-3 w-3 text-primary" aria-hidden="true" />
+                {title}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        <main className="flex flex-1 items-center justify-center px-6 pb-24 pt-4 lg:pb-12">
           <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
             {children}
           </div>

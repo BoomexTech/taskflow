@@ -97,6 +97,7 @@ interface SidebarContentProps {
   initials: string;
   lists: ListWithCounts[];
   onNavigate?: () => void;
+  showThemeToggle?: boolean;
 }
 
 function SidebarContent({
@@ -106,6 +107,7 @@ function SidebarContent({
   initials,
   lists,
   onNavigate,
+  showThemeToggle = true,
 }: SidebarContentProps) {
   const previewLists = lists.slice(0, 6);
 
@@ -113,7 +115,7 @@ function SidebarContent({
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between px-5 py-5">
         <BrandMark />
-        <ThemeToggle className="hidden lg:inline-flex" />
+        {showThemeToggle ? <ThemeToggle className="hidden lg:inline-flex" /> : null}
       </div>
 
       <nav
@@ -329,6 +331,7 @@ export function AppShell({
               displayName={displayName}
               initials={initials}
               lists={lists}
+              showThemeToggle={false}
               onNavigate={() => setDrawerOpen(false)}
             />
           </div>
