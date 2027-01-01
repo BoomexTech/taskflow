@@ -18,6 +18,7 @@ import { safeHexColor } from "@/lib/tasks/format";
 import { TaskModal } from "@/components/tasks/task-modal";
 import { ListIcon } from "@/components/lists/list-icon";
 import { ListModal } from "@/components/lists/list-modal";
+import { ShareListButton } from "@/components/ShareListButton";
 
 interface ListCardProps {
   list: ListWithCounts;
@@ -88,6 +89,7 @@ function ListCard({ list, onEdit, onAddTask }: ListCardProps) {
             </div>
           ) : (
             <>
+              <ShareListButton listId={list.id} listName={list.name} />
               <button
                 type="button"
                 onClick={() => onEdit(list)}
