@@ -14,7 +14,7 @@ const TASK_COUNT_BATCH_SIZE = 1000;
 const MAX_TASK_COUNT_ROWS = 10_000;
 
 /**
- * Returns all lists owned by the signed-in user, sorted alphabetically.
+ * Returns all lists owned by or shared with the signed-in user, sorted alphabetically.
  */
 export async function getLists(): Promise<ListRecord[]> {
   const user = await getCurrentUser();
@@ -26,7 +26,6 @@ export async function getLists(): Promise<ListRecord[]> {
   const { data, error } = await supabase
     .from("lists")
     .select(LIST_SELECT_COLUMNS)
-    .eq("user_id", user.id)
     .order("name", { ascending: true })
     .order("id", { ascending: true });
 
@@ -38,7 +37,7 @@ export async function getLists(): Promise<ListRecord[]> {
 }
 
 /**
- * Returns a single list owned by the signed-in user, or null if invalid/missing.
+ * Returns a single list owned by or shared with the signed-in user, or null if invalid/missing.
  */
 export async function getListById(listId: string): Promise<ListRecord | null> {
   const parsedId = listIdSchema.safeParse(listId);
@@ -56,7 +55,6 @@ export async function getListById(listId: string): Promise<ListRecord | null> {
     .from("lists")
     .select(LIST_SELECT_COLUMNS)
     .eq("id", parsedId.data)
-    .eq("user_id", user.id)
     .maybeSingle();
 
   if (error || !data) {
@@ -67,7 +65,8 @@ export async function getListById(listId: string): Promise<ListRecord | null> {
 }
 
 /**
- * Returns all lists owned by the signed-in user along with total/open/completed task counts.
+ * Returns all lists owned by or shared with the signed-in user along with
+ * total/open/completed task counts.
  * Caps task scanning at 10,000 assigned tasks for safety.
  */
 export async function getListsWithCounts(): Promise<ListWithCounts[]> {
@@ -81,13 +80,11 @@ export async function getListsWithCounts(): Promise<ListWithCounts[]> {
     supabase
       .from("lists")
       .select(LIST_SELECT_COLUMNS)
-      .eq("user_id", user.id)
       .order("name", { ascending: true })
       .order("id", { ascending: true }),
     supabase
       .from("tasks")
       .select("list_id, status", { count: "exact" })
-      .eq("user_id", user.id)
       .not("list_id", "is", null)
       .order("id", { ascending: true })
       .range(0, TASK_COUNT_BATCH_SIZE - 1),
@@ -142,7 +139,6 @@ export async function getListsWithCounts(): Promise<ListWithCounts[]> {
       const { data, error } = await supabase
         .from("tasks")
         .select("list_id, status")
-        .eq("user_id", user.id)
         .not("list_id", "is", null)
         .order("id", { ascending: true })
         .range(offset, to);
