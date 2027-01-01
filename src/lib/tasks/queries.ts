@@ -7,7 +7,7 @@ export const TASK_SELECT_COLUMNS =
   "id, user_id, list_id, title, description, status, priority, due_date, completed_at, created_at, updated_at" as const;
 
 /**
- * Returns all tasks owned by the signed-in user, newest first.
+ * Returns all tasks visible to the signed-in user (own tasks and shared-list tasks), newest first.
  */
 export async function getTasks(): Promise<TaskRecord[]> {
   const user = await getCurrentUser();
@@ -19,7 +19,6 @@ export async function getTasks(): Promise<TaskRecord[]> {
   const { data, error } = await supabase
     .from("tasks")
     .select(TASK_SELECT_COLUMNS)
-    .eq("user_id", user.id)
     .order("created_at", { ascending: false })
     .order("id", { ascending: true });
 
@@ -31,7 +30,7 @@ export async function getTasks(): Promise<TaskRecord[]> {
 }
 
 /**
- * Returns a single task owned by the signed-in user, or null if invalid/missing.
+ * Returns a single task visible to the signed-in user, or null if invalid/missing.
  */
 export async function getTaskById(taskId: string): Promise<TaskRecord | null> {
   const parsedId = taskIdSchema.safeParse(taskId);
@@ -49,7 +48,6 @@ export async function getTaskById(taskId: string): Promise<TaskRecord | null> {
     .from("tasks")
     .select(TASK_SELECT_COLUMNS)
     .eq("id", parsedId.data)
-    .eq("user_id", user.id)
     .maybeSingle();
 
   if (error || !data) {
