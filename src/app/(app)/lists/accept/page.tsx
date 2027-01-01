@@ -1,6 +1,5 @@
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
-import { acceptListInvite } from '@/app/actions/list-sharing';
 
 export default async function AcceptInvitePage({
   searchParams,
@@ -22,13 +21,15 @@ export default async function AcceptInvitePage({
     redirect(`/login?next=${encodeURIComponent(`/lists/accept?token=${token}`)}`);
   }
 
-  const result = await acceptListInvite(token);
+  const { error } = await supabase.rpc('accept_list_invite', {
+    p_token: token,
+  });
 
-  if ('error' in result && result.error) {
+  if (error) {
     return (
       <main className="mx-auto max-w-md p-6">
         <h1 className="text-lg font-semibold">Invite could not be accepted</h1>
-        <p className="mt-2 text-sm text-red-600">{result.error}</p>
+        <p className="mt-2 text-sm text-red-600">{error.message}</p>
       </main>
     );
   }
