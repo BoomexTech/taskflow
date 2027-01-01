@@ -52,7 +52,7 @@ function emptyPaginatedResult(
 }
 
 /**
- * Computes owner-scoped dashboard counts using head-only exact count queries.
+ * Computes RLS-scoped dashboard counts (owned + shared) using head-only exact count queries.
  * Returns null if unauthenticated or if any count query fails.
  */
 export async function getDashboardStats(): Promise<DashboardStats | null> {
@@ -67,45 +67,37 @@ export async function getDashboardStats(): Promise<DashboardStats | null> {
   const results = await Promise.all([
     supabase
       .from("tasks")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", user.id),
+      .select("id", { count: "exact", head: true }),
     supabase
       .from("tasks")
       .select("id", { count: "exact", head: true })
-      .eq("user_id", user.id)
       .eq("status", "todo"),
     supabase
       .from("tasks")
       .select("id", { count: "exact", head: true })
-      .eq("user_id", user.id)
       .eq("status", "in_progress"),
     supabase
       .from("tasks")
       .select("id", { count: "exact", head: true })
-      .eq("user_id", user.id)
       .eq("status", "completed"),
     supabase
       .from("tasks")
       .select("id", { count: "exact", head: true })
-      .eq("user_id", user.id)
       .neq("status", "completed")
       .lt("due_date", startOfToday),
     supabase
       .from("tasks")
       .select("id", { count: "exact", head: true })
-      .eq("user_id", user.id)
       .gte("due_date", startOfToday)
       .lt("due_date", startOfTomorrow),
     supabase
       .from("tasks")
       .select("id", { count: "exact", head: true })
-      .eq("user_id", user.id)
       .eq("priority", "high")
       .neq("status", "completed"),
     supabase
       .from("lists")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", user.id),
+      .select("id", { count: "exact", head: true }),
   ]);
 
   if (results.some((result) => Boolean(result.error))) {
@@ -143,7 +135,7 @@ export async function getDashboardStats(): Promise<DashboardStats | null> {
 }
 
 /**
- * Returns filtered, searched, sorted, and paginated tasks owned by the signed-in user.
+ * Returns filtered, searched, sorted, and paginated tasks visible to the signed-in user (owned + shared).
  */
 export async function getFilteredTasks(
   rawInput: Record<string, string | string[] | undefined> = {}
@@ -169,8 +161,7 @@ export async function getFilteredTasks(
   const supabase = await createClient();
   let query = supabase
     .from("tasks")
-    .select(TASK_SELECT_COLUMNS, { count: "exact" })
-    .eq("user_id", user.id);
+    .select(TASK_SELECT_COLUMNS, { count: "exact" });
 
   if (status !== "all") {
     query = query.eq("status", status);
