@@ -28,3 +28,6 @@ Key features:
    ```bash
    git clone [https://github.com/BoomexTech/taskflow.git](https://github.com/BoomexTech/taskflow.git)
    cd taskflow
+## Login Credentials
+email - noahweb76@gmail.com
+password - 65zMURZNAGE8vmn
