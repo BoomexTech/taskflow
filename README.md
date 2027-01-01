@@ -8,7 +8,7 @@ TaskFlow is a responsive, installable Progressive Web App (PWA) for organizing l
 
 Key features:
 - **Authentication:** Email/password sign-in & sign-up (primary) plus Google OAuth fallback.
-- **Task & List Management:** Create and manage lists, tasks, and analytics dashboard views.
+- **Task & List Management:** Create and manage lists, tasks, shared lists with collaborator roles, and analytics dashboard views.
 - **PWA Support:** Web app manifest, custom icons, service worker (`public/sw.js`), and a persistent install prompt banner (`InstallPrompt`) with iOS Safari fallback instructions.
 - **Opt-In Due-Date Reminders:** Browser notification toggle in Settings (`ReminderToggle`) and automatic due-task checks on the dashboard.
 - **Theme & UX:** Light/dark theme switching (persisted via cookies) and route-level loading skeletons (`src/app/(app)/loading.tsx`) for smooth page transitions.
@@ -16,12 +16,12 @@ Key features:
 ## Tech Stack
 - **Framework:** Next.js (App Router), React, TypeScript
 - **Styling & Icons:** Tailwind CSS, Lucide React
-- **Auth & Data:** Supabase Auth (with Google OAuth) & server actions
+- **Auth & Data:** Supabase Auth (with Google OAuth), PostgreSQL/RLS policies, & server actions
 - **PWA:** Web App Manifest, Service Worker, Notification API
 
 ## Hosting
-- **Platform:** Netlify (Continuous Deployment connected to GitHub `main` branch)
-- **Deploy Previews:** Enabled for Pull Requests against `main`
+- **Platform:** Vercel (Continuous Deployment connected to GitHub `main` branch)
+- **Deploy Previews:** Enabled for Pull Requests and branches against `main`
 
 ## Local Setup
 1. Clone the repository:
