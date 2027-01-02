@@ -3,40 +3,20 @@
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
-  AlertCircle,
-  CalendarClock,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  CircleDashed,
-  ClipboardList,
-  Loader2,
-  Plus,
-  RotateCcw,
-  Search,
-  X,
+  AlertCircle, CalendarClock, CheckCircle2, ChevronLeft, ChevronRight,
+  CircleDashed, ClipboardList, Loader2, Plus, RotateCcw, Search, X,
+  Sparkles, Flame, CalendarDays, ArrowUpRight, Coffee, Leaf, Target,
 } from "lucide-react";
-import type {
-  DashboardStats,
-  PaginatedTasksResult,
-} from "@/lib/dashboard/types";
+import type { DashboardStats, PaginatedTasksResult } from "@/lib/dashboard/types";
 import type { ListWithCounts } from "@/lib/lists/types";
-import {
-  buildDashboardHref,
-  hasActiveFilters,
-} from "@/lib/tasks/format";
+import { buildDashboardHref, hasActiveFilters } from "@/lib/tasks/format";
 import type { TaskRecord } from "@/lib/tasks/types";
 import type { TaskQueryParams } from "@/lib/validation/task-queries";
 import { checkAndNotifyDueTasks } from "@/lib/pwa/reminders";
 import { TaskModal } from "@/components/tasks/task-modal";
 import { TaskRow } from "@/components/tasks/task-row";
 
-const SORT_OPTIONS: readonly {
-  value: string;
-  label: string;
-  sortBy: TaskQueryParams["sortBy"];
-  sortDir: TaskQueryParams["sortDir"];
-}[] = [
+const SORT_OPTIONS: readonly { value: string; label: string; sortBy: TaskQueryParams["sortBy"]; sortDir: TaskQueryParams["sortDir"] }[] = [
   { value: "created_at:desc", label: "Newest first", sortBy: "created_at", sortDir: "desc" },
   { value: "created_at:asc", label: "Oldest first", sortBy: "created_at", sortDir: "asc" },
   { value: "due_date:asc", label: "Due soonest", sortBy: "due_date", sortDir: "asc" },
@@ -53,244 +33,137 @@ interface DashboardViewProps {
   greetingName: string;
 }
 
-export function DashboardView({
-  stats,
-  result,
-  lists,
-  todayKey,
-  greetingName,
-}: DashboardViewProps) {
+export function DashboardView({ stats, result, lists, todayKey, greetingName }: DashboardViewProps) {
   const router = useRouter();
   const [isNavigating, startNavigation] = useTransition();
   const [modalOpen, setModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<TaskRecord | null>(null);
-
   const { appliedFilters } = result;
   const listMap = new Map(lists.map((list) => [list.id, list]));
   const filtersActive = hasActiveFilters(appliedFilters);
-  const defaultListId =
-    appliedFilters.listId !== "all" && appliedFilters.listId !== "unassigned"
-      ? appliedFilters.listId
-      : undefined;
+  const defaultListId = appliedFilters.listId !== "all" && appliedFilters.listId !== "unassigned" ? appliedFilters.listId : undefined;
 
   useEffect(() => {
     if (!result.items.length) return;
-    void checkAndNotifyDueTasks(
-      result.items.map((task) => ({
-        id: task.id,
-        title: task.title,
-        dueDate: task.due_date ?? null,
-        completed: task.status === "completed",
-      }))
-    );
+    void checkAndNotifyDueTasks(result.items.map((task) => ({
+      id: task.id, title: task.title, dueDate: task.due_date ?? null,
+      completed: task.status === "completed",
+    })));
   }, [result.items]);
 
   const navigate = (patch: Partial<TaskQueryParams>) => {
     const href = buildDashboardHref(appliedFilters, patch);
-    startNavigation(() => {
-      router.push(href);
-    });
+    startNavigation(() => router.push(href));
   };
-
-  const resetFilters = () => {
-    startNavigation(() => {
-      router.push("/dashboard");
-    });
-  };
-
+  const resetFilters = () => startNavigation(() => router.push("/dashboard"));
   const handleSearchSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const raw = formData.get("search");
-    const nextSearch = typeof raw === "string" ? raw.trim() : "";
-    navigate({ search: nextSearch, page: 1 });
+    navigate({ search: typeof raw === "string" ? raw.trim() : "", page: 1 });
   };
-
-  const openCreateModal = () => {
-    setEditingTask(null);
-    setModalOpen(true);
-  };
-
-  const openEditModal = (task: TaskRecord) => {
-    setEditingTask(task);
-    setModalOpen(true);
-  };
-
-  const closeModal = () => {
-    setModalOpen(false);
-    setEditingTask(null);
-  };
-
+  const openCreateModal = () => { setEditingTask(null); setModalOpen(true); };
+  const openEditModal = (task: TaskRecord) => { setEditingTask(task); setModalOpen(true); };
+  const closeModal = () => { setModalOpen(false); setEditingTask(null); };
   const activeSortValue = `${appliedFilters.sortBy}:${appliedFilters.sortDir}`;
-  const showingFrom =
-    result.totalCount === 0 ? 0 : (result.page - 1) * result.pageSize + 1;
-  const showingTo = Math.min(
-    result.page * result.pageSize,
-    result.totalCount
-  );
+  const showingFrom = result.totalCount === 0 ? 0 : (result.page - 1) * result.pageSize + 1;
+  const showingTo = Math.min(result.page * result.pageSize, result.totalCount);
+  const openTasks = result.items.filter((task) => task.status !== "completed");
+  const firstName = greetingName.split(/[\s._-]/)[0] || "there";
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-            Hello, {greetingName}
-          </h1>
-          <p className="text-sm text-foreground-muted">
-            Here&apos;s what&apos;s on your plate today across{" "}
-            {stats?.totalLists ?? lists.length}{" "}
-            {(stats?.totalLists ?? lists.length) === 1 ? "list" : "lists"}.
-          </p>
+    <div className="tf-dashboard space-y-7">
+      <section className="tf-welcome relative isolate overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-9">
+        <div className="pointer-events-none absolute -right-8 -top-14 h-64 w-64 rounded-full bg-[#fff7e9]/50 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-[-5rem] right-[22%] h-48 w-48 rounded-full bg-[#d8e2ce]/70 blur-3xl" />
+        <div className="relative grid gap-7 lg:grid-cols-[1.35fr_0.65fr] lg:items-center">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#d9c9b7]/70 bg-white/60 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#80644f]">
+              <Sparkles className="h-3.5 w-3.5" /> YOUR LITTLE PRODUCTIVITY CORNER
+            </div>
+            <p className="mt-6 text-sm font-medium text-[#8a7768]">{new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</p>
+            <h1 className="mt-1 max-w-xl text-3xl font-bold tracking-tight text-[#4d5142] sm:text-4xl lg:text-[2.8rem]">
+              Hey, {firstName}! <span aria-hidden="true">🌼</span><br />Let’s make today lovely.
+            </h1>
+            <p className="mt-3 max-w-lg text-sm leading-6 text-[#786f63] sm:text-base">
+              A fresh little start. Choose what matters, take it one step at a time, and celebrate every win.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button type="button" onClick={openCreateModal} className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#657b59] px-5 text-sm font-semibold text-white shadow-lg shadow-[#53694a]/20 transition hover:-translate-y-0.5 hover:bg-[#536b49]">
+                <Plus className="h-4 w-4" /> Add a task
+              </button>
+              <a href="#my-tasks" className="inline-flex h-12 items-center gap-2 rounded-2xl border border-[#d6c7b6] bg-white/65 px-5 text-sm font-semibold text-[#665e52] transition hover:bg-white">
+                See my tasks <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+          <div className="relative mx-auto w-full max-w-[300px] rounded-[2rem] border border-white/70 bg-[#fffaf2]/75 p-5 shadow-[0_20px_50px_rgba(90,75,54,0.12)] backdrop-blur-sm">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#8b7965]">A gentle reminder</span>
+              <Coffee className="h-5 w-5 text-[#b17b55]" />
+            </div>
+            <div className="my-5 flex h-28 items-center justify-center rounded-3xl bg-gradient-to-br from-[#f3dfca] via-[#f7ead9] to-[#e3ebdc]">
+              <span className="text-6xl" aria-hidden="true">🌷</span>
+            </div>
+            <p className="text-lg font-bold text-[#555747]">You’re doing just fine.</p>
+            <p className="mt-1 text-sm leading-5 text-[#857766]">Small steps count. Take a breath, then begin again.</p>
+            <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-[#718064]"><Leaf className="h-4 w-4" /> Progress over perfection</div>
+          </div>
         </div>
+      </section>
 
-        <button
-          type="button"
-          onClick={openCreateModal}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:w-auto"
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>New task</span>
-        </button>
-      </div>
-
-      {/* Stats Grid */}
       {stats ? (
-        <section
-          aria-label="Task summary"
-          className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
-        >
-          <button
-            type="button"
-            onClick={() => navigate({ status: "all", due: "all", page: 1 })}
-            className="rounded-2xl border border-border bg-surface p-4 text-left transition-colors hover:border-border-strong sm:p-5"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-foreground-muted sm:text-sm">
-                Open tasks
-              </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary-soft text-primary-soft-foreground">
-                <CircleDashed className="h-4 w-4" aria-hidden="true" />
-              </span>
-            </div>
-            <p className="mt-3 text-2xl font-semibold tracking-tight text-foreground tabular-nums sm:text-3xl">
-              {stats.open}
-            </p>
-            <p className="mt-1 text-xs text-foreground-muted">
-              {stats.inProgress} in progress · {stats.todo} to do
-            </p>
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              navigate({
-                due: appliedFilters.due === "today" ? "all" : "today",
-                page: 1,
-              })
-            }
-            className={`rounded-2xl border p-4 text-left transition-colors sm:p-5 ${
-              appliedFilters.due === "today"
-                ? "border-warning/40 bg-warning-soft/40"
-                : "border-border bg-surface hover:border-border-strong"
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-foreground-muted sm:text-sm">
-                Due today
-              </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-warning-soft text-warning">
-                <CalendarClock className="h-4 w-4" aria-hidden="true" />
-              </span>
-            </div>
-            <p className="mt-3 text-2xl font-semibold tracking-tight text-foreground tabular-nums sm:text-3xl">
-              {stats.dueToday}
-            </p>
-            <p className="mt-1 text-xs text-foreground-muted">
-              Scheduled for today
-            </p>
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              navigate({
-                due: appliedFilters.due === "overdue" ? "all" : "overdue",
-                page: 1,
-              })
-            }
-            className={`rounded-2xl border p-4 text-left transition-colors sm:p-5 ${
-              appliedFilters.due === "overdue"
-                ? "border-danger/40 bg-danger-soft/40"
-                : "border-border bg-surface hover:border-border-strong"
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-foreground-muted sm:text-sm">
-                Overdue
-              </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-danger-soft text-danger">
-                <AlertCircle className="h-4 w-4" aria-hidden="true" />
-              </span>
-            </div>
-            <p className="mt-3 text-2xl font-semibold tracking-tight text-foreground tabular-nums sm:text-3xl">
-              {stats.overdue}
-            </p>
-            <p className="mt-1 text-xs text-foreground-muted">
-              {stats.highPriorityOpen} high priority open
-            </p>
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              navigate({
-                status:
-                  appliedFilters.status === "completed" ? "all" : "completed",
-                due: "all",
-                page: 1,
-              })
-            }
-            className={`rounded-2xl border p-4 text-left transition-colors sm:p-5 ${
-              appliedFilters.status === "completed"
-                ? "border-success/40 bg-success-soft/40"
-                : "border-border bg-surface hover:border-border-strong"
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-foreground-muted sm:text-sm">
-                Completed
-              </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-success-soft text-success">
-                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-              </span>
-            </div>
-            <p className="mt-3 text-2xl font-semibold tracking-tight text-foreground tabular-nums sm:text-3xl">
-              {stats.completed}
-            </p>
-            <div className="mt-2 space-y-1">
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-muted">
-                <div
-                  className="h-full rounded-full bg-success transition-all"
-                  style={{ width: `${Math.min(100, Math.max(0, stats.completionRate))}%` }}
-                />
+        <section aria-label="Task summary" className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          {[
+            { label: "Still to do", value: stats.open, note: "Tasks on your plate", icon: CircleDashed, tone: "sage", patch: { status: "all" as const, due: "all" as const, page: 1 } },
+            { label: "Due today", value: stats.dueToday, note: "A little time-sensitive", icon: CalendarClock, tone: "peach", patch: { due: "today" as const, page: 1 } },
+            { label: "Overdue", value: stats.overdue, note: "Ready for a fresh look", icon: AlertCircle, tone: "rose", patch: { due: "overdue" as const, page: 1 } },
+            { label: "Completed", value: stats.completed, note: `${Math.round(stats.completionRate)}% of all tasks`, icon: CheckCircle2, tone: "butter", patch: { status: "completed" as const, due: "all" as const, page: 1 } },
+          ].map((item) => (
+            <button key={item.label} type="button" onClick={() => navigate(item.patch)} className={`tf-stat tf-stat-${item.tone} group rounded-[1.5rem] p-4 text-left transition hover:-translate-y-1 sm:p-5`}>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[#776e61] sm:text-sm">{item.label}</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-white/70 text-[#6b785d] shadow-sm"><item.icon className="h-4 w-4" /></span>
               </div>
-              <p className="text-xs text-foreground-muted tabular-nums">
-                {stats.completionRate}% of {stats.total} tasks
-              </p>
-            </div>
-          </button>
+              <p className="mt-4 text-3xl font-bold tracking-tight text-[#4f5144] tabular-nums">{item.value}</p>
+              <p className="mt-1 text-[11px] text-[#85796d] sm:text-xs">{item.note}</p>
+            </button>
+          ))}
         </section>
-      ) : (
-        <div
-          role="alert"
-          className="flex items-center gap-2.5 rounded-2xl border border-danger/25 bg-danger-soft px-4 py-3 text-sm text-danger"
-        >
-          <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Could not load task summary stats right now.</span>
-        </div>
-      )}
+      ) : <div role="alert" className="rounded-2xl border border-danger/25 bg-danger-soft px-4 py-3 text-sm text-danger">Could not load your task summary right now.</div>}
 
+      <section className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]" aria-label="Your productivity">
+        <div className="rounded-[1.8rem] border border-[#e9dfd2] bg-[#fffdf8] p-5 shadow-[0_10px_30px_rgba(93,77,59,0.05)] sm:p-6">
+          <div className="flex items-center justify-between gap-3">
+            <div><p className="text-xs font-bold uppercase tracking-[0.15em] text-[#9a8067]">Today’s little wins</p><h2 className="mt-1 text-xl font-bold text-[#505346]">Look how far you’ve come</h2></div>
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#edf1e7] text-[#6d805f]"><Target className="h-5 w-5" /></span>
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-6">
+            <div className="relative flex h-32 w-32 shrink-0 items-center justify-center rounded-full" style={{ background: `conic-gradient(#829875 ${Math.max(0, Math.min(100, stats?.completionRate ?? 0))}%, #f0e9df 0)` }}>
+              <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full bg-[#fffdf8]"><span className="text-2xl font-bold text-[#535747]">{Math.round(stats?.completionRate ?? 0)}%</span><span className="text-[10px] font-semibold uppercase tracking-wide text-[#968675]">complete</span></div>
+            </div>
+            <div className="min-w-[150px] flex-1">
+              <p className="text-3xl font-bold text-[#535747] tabular-nums">{stats?.completed ?? 0}<span className="ml-2 text-sm font-medium text-[#948575]">tasks done</span></p>
+              <p className="mt-2 text-sm leading-6 text-[#817668]">Every checked task is a little promise kept to yourself. Keep going at your own pace.</p>
+              <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-[#f0e9df]"><div className="h-full rounded-full bg-gradient-to-r from-[#819574] to-[#d2a17b]" style={{ width: `${Math.max(0, Math.min(100, stats?.completionRate ?? 0))}%` }} /></div>
+            </div>
+          </div>
+        </div>
+        <div className="rounded-[1.8rem] border border-[#ead8c9] bg-gradient-to-br from-[#f8eadc] via-[#f7eee3] to-[#edf0e6] p-5 shadow-[0_10px_30px_rgba(93,77,59,0.05)] sm:p-6">
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/70 text-[#a97856]"><Flame className="h-5 w-5" /></span>
+          <p className="mt-5 text-xs font-bold uppercase tracking-[0.15em] text-[#997a60]">Your gentle nudge</p>
+          <h2 className="mt-1 text-2xl font-bold leading-tight text-[#575345]">One thing at a time.</h2>
+          <p className="mt-2 text-sm leading-6 text-[#817565]">You don’t need to do everything today. Just start with the next small thing.</p>
+          <button type="button" onClick={openCreateModal} className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-[#657b59] px-4 text-sm font-semibold text-white transition hover:bg-[#536b49]"><Plus className="h-4 w-4" /> Plan a little win</button>
+        </div>
+      </section>
+
+      <section className="rounded-[1.8rem] border border-[#e9dfd2] bg-[#fffdf8] p-5 shadow-[0_10px_30px_rgba(93,77,59,0.04)] sm:p-6">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.15em] text-[#9a8067]">A soft start</p><h2 className="mt-1 text-xl font-bold text-[#505346]">Pick up where you left off</h2></div><span className="text-xs font-medium text-[#948575]">{openTasks.length} open on this page</span></div>
+        {openTasks.length ? <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{openTasks.slice(0,3).map((task, index) => <button key={task.id} type="button" onClick={() => openEditModal(task)} className="group rounded-2xl border border-[#eee4d8] bg-gradient-to-br from-[#fffaf2] to-[#f5f0e7] p-4 text-left transition hover:-translate-y-1 hover:border-[#b9c7ae] hover:shadow-md"><div className="flex items-center justify-between"><span className="rounded-full bg-white/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#8a765f]">{index === 0 ? "Start here" : index === 1 ? "Coming up" : "On your list"}</span><ArrowUpRight className="h-4 w-4 text-[#9b8a76] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></div><p className="mt-5 line-clamp-2 text-sm font-bold text-[#555548]">{task.title}</p><p className="mt-1 text-xs text-[#948575]">Tap to view or edit</p></button>)}</div> : <div className="rounded-2xl bg-[#f3f1e9] px-4 py-6 text-center"><p className="text-sm font-semibold text-[#555548]">Your slate is clear 🌷</p><p className="mt-1 text-xs text-[#948575]">Add a task whenever something new comes to mind.</p></div>}
+      </section>
+
+      <div id="my-tasks" className="scroll-mt-24">
       {/* Search & Filters */}
       <section
         aria-label="Filter and search tasks"
@@ -530,6 +403,7 @@ export function DashboardView({
           </div>
         ) : null}
       </section>
+      </div>
 
       <TaskModal
         isOpen={modalOpen}

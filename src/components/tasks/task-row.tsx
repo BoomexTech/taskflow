@@ -60,7 +60,7 @@ export function TaskRow({ task, list, todayKey, onEdit }: TaskRowProps) {
   };
 
   return (
-    <li className="group rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-border-strong">
+    <li className="group rounded-[1.35rem] border border-[#eee3d9] bg-[linear-gradient(135deg,#fffefa_0%,#fcf8f3_100%)] p-4 shadow-[0_5px_16px_rgba(105,83,66,0.05)] transition duration-200 hover:-translate-y-0.5 hover:border-[#c9d8c2] hover:shadow-[0_10px_24px_rgba(105,83,66,0.09)] dark:border-[#4b424d] dark:bg-[linear-gradient(135deg,#302c35_0%,#29262e_100%)]">
       <div className="flex items-start gap-3">
         <button
           type="button"
